@@ -2,7 +2,7 @@ id: com.kjxbyz.PicGuardPro
 
 # https://docs.flatpak.org/en/latest/available-runtimes.html
 runtime: org.freedesktop.Platform
-runtime-version: '25.08'
+runtime-version: '26.08'
 sdk: org.freedesktop.Sdk
 command: picguard-pro
 
@@ -23,7 +23,7 @@ modules:
   - name: picguard-pro
     buildsystem: simple
     build-commands:
-      - bsdtar -Oxf picguard-pro.deb data.tar.zst | bsdtar -xf -
+      - bsdtar -Oxf picguard-pro.deb data.tar.xz | bsdtar -xf -
       - install -Dm755 opt/picguard/picguard /app/bin/picguard-pro
       - cp -r opt/picguard/data opt/picguard/lib /app/bin/
 
