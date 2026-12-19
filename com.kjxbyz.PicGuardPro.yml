@@ -24,17 +24,17 @@ modules:
     buildsystem: simple
     build-commands:
       - bsdtar -Oxf picguard-pro.deb data.tar.zst | bsdtar -xf -
-      - install -Dm755 opt/picguard-pro/picguard-pro /app/bin/picguard-pro
-      - cp -r opt/picguard-pro/data opt/picguard-pro/lib /app/bin/
+      - install -Dm755 opt/picguard/picguard /app/bin/picguard-pro
+      - cp -r opt/picguard/data opt/picguard/lib /app/bin/
 
       - desktop-file-edit --remove-key=Version --set-key=Terminal --set-value='false'
-        --set-icon='com.kjxbyz.PicGuardPro' "usr/share/applications/picguard-pro.desktop"
-      - install -Dm644 usr/share/applications/picguard-pro.desktop /app/share/applications/com.kjxbyz.PicGuardPro.desktop
+        --set-icon='com.kjxbyz.PicGuardPro' "usr/share/applications/com.kjxbyz.PicGuardPro.desktop"
+      - install -Dm644 usr/share/applications/com.kjxbyz.PicGuardPro.desktop /app/share/applications/com.kjxbyz.PicGuardPro.desktop
 
-      - install -Dm644 usr/share/icons/hicolor/128x128/apps/picguard-pro.png /app/share/icons/hicolor/128x128/apps/com.kjxbyz.PicGuardPro.png
-      - install -Dm644 usr/share/icons/hicolor/256x256/apps/picguard-pro.png /app/share/icons/hicolor/256x256/apps/com.kjxbyz.PicGuardPro.png
+      - install -Dm644 usr/share/icons/hicolor/128x128/apps/com.kjxbyz.PicGuardPro.png /app/share/icons/hicolor/128x128/apps/com.kjxbyz.PicGuardPro.png
+      - install -Dm644 usr/share/icons/hicolor/256x256/apps/com.kjxbyz.PicGuardPro.png /app/share/icons/hicolor/256x256/apps/com.kjxbyz.PicGuardPro.png
 
-      - install -Dm644 usr/share/metainfo/picguard-pro.metainfo.xml /app/share/appdata/com.kjxbyz.PicGuardPro.metainfo.xml
+      - install -Dm644 usr/share/metainfo/com.kjxbyz.PicGuardPro.metainfo.xml /app/share/appdata/com.kjxbyz.PicGuardPro.metainfo.xml
     sources:
       - type: file
         only-arches:
