@@ -2,7 +2,7 @@ id: com.kjxbyz.PicGuardPro
 
 # https://docs.flatpak.org/en/latest/available-runtimes.html
 runtime: org.freedesktop.Platform
-runtime-version: '25.08'
+runtime-version: '26.08'
 sdk: org.freedesktop.Sdk
 command: picguard-pro
 
@@ -23,25 +23,25 @@ modules:
   - name: picguard-pro
     buildsystem: simple
     build-commands:
-      - bsdtar -Oxf picguard-pro.deb data.tar.zst | bsdtar -xf -
-      - install -Dm755 opt/picguard-pro/picguard-pro /app/bin/picguard-pro
-      - cp -r opt/picguard-pro/data opt/picguard-pro/lib /app/bin/
+      - bsdtar -Oxf picguard-pro.deb data.tar.xz | bsdtar -xf -
+      - install -Dm755 opt/picguard/picguard /app/bin/picguard-pro
+      - cp -r opt/picguard/data opt/picguard/lib /app/bin/
 
       - desktop-file-edit --remove-key=Version --set-key=Terminal --set-value='false'
-        --set-icon='com.kjxbyz.PicGuardPro' "usr/share/applications/picguard-pro.desktop"
-      - install -Dm644 usr/share/applications/picguard-pro.desktop /app/share/applications/com.kjxbyz.PicGuardPro.desktop
+        --set-icon='com.kjxbyz.PicGuardPro' "usr/share/applications/com.kjxbyz.PicGuardPro.desktop"
+      - install -Dm644 usr/share/applications/com.kjxbyz.PicGuardPro.desktop /app/share/applications/com.kjxbyz.PicGuardPro.desktop
 
-      - install -Dm644 usr/share/icons/hicolor/128x128/apps/picguard-pro.png /app/share/icons/hicolor/128x128/apps/com.kjxbyz.PicGuardPro.png
-      - install -Dm644 usr/share/icons/hicolor/256x256/apps/picguard-pro.png /app/share/icons/hicolor/256x256/apps/com.kjxbyz.PicGuardPro.png
+      - install -Dm644 usr/share/icons/hicolor/128x128/apps/com.kjxbyz.PicGuardPro.png /app/share/icons/hicolor/128x128/apps/com.kjxbyz.PicGuardPro.png
+      - install -Dm644 usr/share/icons/hicolor/256x256/apps/com.kjxbyz.PicGuardPro.png /app/share/icons/hicolor/256x256/apps/com.kjxbyz.PicGuardPro.png
 
-      - install -Dm644 usr/share/metainfo/picguard-pro.metainfo.xml /app/share/appdata/com.kjxbyz.PicGuardPro.metainfo.xml
+      - install -Dm644 usr/share/metainfo/com.kjxbyz.PicGuardPro.metainfo.xml /app/share/appdata/com.kjxbyz.PicGuardPro.metainfo.xml
     sources:
       - type: file
         only-arches:
           - x86_64
-        url: https://github.com/picguard/picguard/releases/download/v6.0.0.502/picguard-pro-6.0.0.502-linux-amd64.deb
+        url: https://github.com/picguard/picguard/releases/download/v6.0.1.503/picguard-pro-6.0.1.503-linux-amd64.deb
         dest-filename: picguard-pro.deb
-        sha256: 3edf8f16abf017e196fdf695d7cfed0c77005a8e61a7af953cc7c32f05c05431
+        sha256: 37b36f35b01a838cf28da25d652f49aabc1c2f05e850c8cc91170194ef5924e2
         x-checker-data:
           type: json
           url: https://api.github.com/repos/picguard/picguard/releases/latest
@@ -52,9 +52,9 @@ modules:
       - type: file
         only-arches:
           - aarch64
-        url: https://github.com/picguard/picguard/releases/download/v6.0.0.502/picguard-pro-6.0.0.502-linux-aarch64.deb
+        url: https://github.com/picguard/picguard/releases/download/v6.0.1.503/picguard-pro-6.0.1.503-linux-aarch64.deb
         dest-filename: picguard-pro.deb
-        sha256: bcaf1817e06db97778e675db92ac9f25ff9f20f53a23c500a2e7b2edc474e73b
+        sha256: 468cb3c8061240c485d1f61820e328a1754b6dfb403d949d32e4cfeb03290fba
         x-checker-data:
           type: json
           url: https://api.github.com/repos/picguard/picguard/releases/latest
